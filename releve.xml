@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE releve SYSTEM "releve.dtd">
+<releve RIB="123456789012345678901234">
+    <dateReleve>2025-02-14</dateReleve>
+    <solde>15420.75</solde>
+    <operations dateDebut="2025-02-01" dateFin="2025-02-14">
+        
+        <operation 
+            type="CREDIT"
+            date="2025-02-02"
+            montant="4500.00"
+            description="Virement salaire Mensuel" />
+        
+        <operation 
+            type="DEBIT"
+            date="2025-02-05"
+            montant="1200.50"
+            description="Paiement facture Internet" />
+        
+        <operation 
+            type="DEBIT"
+            date="2025-02-07"
+            montant="300.00"
+            description="Achat supermarché" />
+        
+        <operation 
+            type="CREDIT"
+            date="2025-02-09"
+            montant="750.00"
+            description="Remboursement ami" />
+        
+        <operation 
+            type="DEBIT"
+            date="2025-02-12"
+            montant="150.00"
+            description="Retrait GAB" />
+        
+    </operations>
+</releve>

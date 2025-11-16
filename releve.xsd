@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:simpleType name="typeOperationEnum">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CREDIT"/>
+            <xsd:enumeration value="DEBIT"/>
+            <xsd:enumeration value="VIREMENT"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    <xsd:element name="releve">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="dateReleve" type="xsd:date"></xsd:element>
+                <xsd:element name="solde" type="xsd:decimal"></xsd:element>
+                <xsd:element name="operations" minOccurs="1" maxOccurs="unbounded" type="T_OPERATIONS"></xsd:element>
+            </xsd:sequence>
+            <xsd:attribute name="RIB" use="required" type="xsd:string"/>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:complexType name="T_OPERATIONS">
+        <xsd:sequence>
+            <xsd:element name="operation" minOccurs="1" maxOccurs="unbounded" type="T_OPERATION"></xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="dateDebut" use="required" type="xsd:date"></xsd:attribute>
+        <xsd:attribute name="dateFin" use="required" type="xsd:date"></xsd:attribute>
+    </xsd:complexType>
+    <xsd:complexType name="T_OPERATION">
+        <xsd:attribute name="type" use="required" type="typeOperationEnum"></xsd:attribute>
+        <xsd:attribute name="date" use="required" type="xsd:date"></xsd:attribute>  
+        <xsd:attribute name="montant" use="required" type="xsd:decimal"></xsd:attribute>
+        <xsd:attribute name="description" use="required" type="xsd:string"></xsd:attribute>
+    </xsd:complexType>
+</xsd:schema>
